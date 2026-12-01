@@ -74,7 +74,7 @@ The sections after the Overview come in this order, and a section appears when t
 
 A README has either Quick start or Usage, not both. A project that is both a command-line tool and a library gives the two their own sections: Quick start or Usage for the command line, then Using the library. A project that is only a library uses Quick start or Usage for the library.
 
-With a docs site, the README is a landing page: Overview, Installation, Quick start, Using the library where there is one, Documentation, then Development, Credits and Disclaimer. Quick start and Using the library show the shortest working example, then link to their page on the site. A public library always has a docs site or an API reference site, as the language fragment describes, so its README is a landing page too.
+With a docs site, the README is a landing page: Overview, Installation, Quick start, Using the library where there is one, Documentation, then Development, Credits and Disclaimer. Quick start and Using the library show the shortest working example, then link to their page on the site. A public library always has a docs site or an API reference site, so its README is a landing page too.
 
 Badges sit between the heading and the tagline. The badge conventions and the language's badge row set which badges, in what order, and which are updated by hand.
 

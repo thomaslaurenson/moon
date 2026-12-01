@@ -163,7 +163,7 @@ jobs:
           gh release create dev \
             --target "${GITHUB_SHA}" \
             --title "Dev (Pre-release)" \
-            --notes "Built from commit ${GITHUB_SHA}" \
+            --notes "Built from commit [${GITHUB_SHA}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA})" \
             --prerelease \
             dist/<name>-*
         env:
@@ -171,6 +171,8 @@ jobs:
 ```
 
 No `GORELEASER_CURRENT_TAG` here: the version comes from `snapshot.version_template`.
+
+The notes link to the commit, so a reader of the release page can open what the binaries were built from in one click. `GITHUB_SERVER_URL` and `GITHUB_REPOSITORY` are set on every runner, so the link needs no checkout.
 
 ### Why the delete is existence-checked
 

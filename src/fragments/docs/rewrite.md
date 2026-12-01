@@ -46,19 +46,28 @@ set -euo pipefail
 
 page=${1:?usage: voice-check.sh <page.md>}
 
-# Prose only: drop front matter, code blocks, tables and headings, keep link text, and turn inline code into one word
+# Prose only: drop front matter, code blocks, tables and headings, keep link
+# text, and turn inline code into one word
 # shellcheck disable=SC2016
-prose=$(awk 'NR == 1 && /^---$/ { fm = 1; next } fm && /^---$/ { fm = 0; next } !fm' "${page}" |
-  sed -e '/^```/,/^```/d' -e '/^|/d' -e '/^#/d' | sed -E -e 's/\]\([^)]*\)/]/g' -e 's/`[^`]*`/CODE/g')
+prose=$(awk 'NR == 1 && /^---$/ { fm = 1; next }
+  fm && /^---$/ { fm = 0; next }
+  !fm' "${page}" |
+  sed -e '/^```/,/^```/d' -e '/^|/d' -e '/^#/d' |
+  sed -E -e 's/\]\([^)]*\)/]/g' -e 's/`[^`]*`/CODE/g')
 words=$(wc -w <<< "${prose}")
-sentences=$(tr '\n' ' ' <<< "${prose}" | grep -o -E '[^.!?]+[.!?]( |$)' | awk 'NF >= 3' || true)
+sentences=$(tr '\n' ' ' <<< "${prose}" |
+  grep -o -E '[^.!?]+[.!?]( |$)' | awk 'NF >= 3' || true)
 n_sentences=$(grep -c . <<< "${sentences}" || true)
 n_packed=$(awk -F, 'NF > 3' <<< "${sentences}" | grep -c . || true)
+n_bold=$(grep -c -E '^[[:space:]]*([-*]|[0-9]+\.) \*\*' "${page}" || true)
 
 # Pass -i as a second argument for a case-insensitive count
 count() { grep -o -E ${2:+"$2"} "$1" <<< "${prose}" | wc -l || true; }
-row() { awk -v label="$1" -v n="$2" -v w="${words}" -v target="$3" \
-  'BEGIN { printf "%-26s %6.1f   %s\n", label, (w ? 1000 * n / w : 0), target }'; }
+row() {
+  awk -v label="$1" -v n="$2" -v w="${words}" -v target="$3" 'BEGIN {
+    printf "%-26s %6.1f   %s\n", label, (w ? 1000 * n / w : 0), target
+  }'
+}
 
 printf '%s: %d words, %d sentences\n\n' "${page}" "${words}" "${n_sentences}"
 printf '%-26s %6s   %s\n' 'Habit' 'per 1k' 'Target'
@@ -66,11 +75,15 @@ row 'Semicolons' "$(count ';')" '1 or fewer'
 row 'Colons mid-sentence' "$(count ': [a-z]')" '2 or fewer'
 row '"rather than"' "$(count '\brather than\b' -i)" 'about 0'
 row '"each", "never", "only"' "$(count '\b(each|never|only)\b' -i)" '5 or fewer'
-row '"you" and "your"' "$(count '\byour?\b' -i)" '8 or more where the reader acts'
+row '"you" and "your"' "$(count '\byour?\b' -i)" \
+  '8 or more where the reader acts'
 row '"for example"' "$(count '\bfor example\b' -i)" '1 or more'
-awk -v a="${n_packed}" -v b="${n_sentences}" \
-  'BEGIN { printf "%-26s %5.0f%%   %s\n", "Sentences with 3+ commas", (b ? 100 * a / b : 0), "5% or fewer" }'
-printf '%-26s %6d   %s\n' 'Bullets with a bold label' "$(grep -c -E '^[[:space:]]*([-*]|[0-9]+\.) \*\*' "${page}" || true)" 'at most one per section'
+awk -v a="${n_packed}" -v b="${n_sentences}" 'BEGIN {
+  printf "%-26s %5.0f%%   %s\n", "Sentences with 3+ commas",
+    (b ? 100 * a / b : 0), "5% or fewer"
+}'
+printf '%-26s %6d   %s\n' 'Bullets with a bold label' "${n_bold}" \
+  'at most one per section'
 ```
 
 The targets are what the voice looks like on a page, not limits. A count past its target means reading those sentences again, and the habits have their usual fixes:

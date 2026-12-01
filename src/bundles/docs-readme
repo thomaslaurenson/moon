@@ -1,0 +1,8 @@
+# Writing or rewriting a repository's README: the tagline that matches the GitHub description, the Overview, a fixed set of sections, real output, and what belongs elsewhere. Point an agent here to write or rewrite a README. The project's glossary, if it has one, is read alongside it.
+_core
+git/commits
+tools/markdown
+docs/voice
+docs/terms
+docs/readme
+docs/rewrite

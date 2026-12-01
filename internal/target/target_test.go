@@ -23,6 +23,9 @@ func TestGlobForBundle(t *testing.T) {
 		{name: "powershell-script", want: "**/*.ps1"},
 		{name: "markdown", want: "**/*.md"},
 		{name: "docker", want: "**/{Dockerfile,docker-compose.yml,docker-compose.yaml}"},
+		{name: "docs-readme", want: "**/README.md"},
+		{name: "docs-site", want: "**/*.md"},
+		{name: "docs-research", want: "**/*.md"},
 		{name: "totally-unknown-bundle", want: "**"},
 	}
 	for _, tc := range tests {

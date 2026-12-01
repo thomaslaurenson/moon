@@ -1,0 +1,8 @@
+# Writing or rewriting the pages of a docs site for a library or command-line tool: the voice, the terms, page briefs and types, the reading path, where evidence lives, and a check before handing a page back. Point an agent here to write or rewrite docs site pages; research pages use docs-research. The project's glossary and page briefs live in the project; read them alongside this bundle.
+_core
+git/commits
+tools/markdown
+docs/voice
+docs/terms
+docs/site
+docs/rewrite

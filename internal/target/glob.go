@@ -11,8 +11,11 @@ var globByPrefix = map[string]string{
 }
 
 var globByName = map[string]string{
-	"markdown": "**/*.md",
-	"docker":   "**/{Dockerfile,docker-compose.yml,docker-compose.yaml}",
+	"markdown":      "**/*.md",
+	"docker":        "**/{Dockerfile,docker-compose.yml,docker-compose.yaml}",
+	"docs-readme":   "**/README.md",
+	"docs-site":     "**/*.md",
+	"docs-research": "**/*.md",
 }
 
 // scopedSuffixes mark bundles whose instructions are about a single language's
@@ -22,7 +25,7 @@ var globByName = map[string]string{
 var scopedSuffixes = []string{"-code", "-script"}
 
 // GlobForBundle returns a best-guess applyTo glob for a bundle name, used to scope
-// a Copilot instructions file. Single-purpose bundles (markdown, docker) and
+// a Copilot instructions file. Single-purpose bundles (markdown, docker, docs) and
 // language-scoped bundles (names ending in -code, -script) get a narrow glob;
 // full-project bundles get "**" so their repo-wide rules apply everywhere. Falls
 // back to "**" when the language can't be inferred, which is safe (broader than

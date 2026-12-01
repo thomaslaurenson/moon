@@ -1,6 +1,9 @@
 # CUSTOM
 /dist
 
+# Private material kept beside the repository and never committed, such as voice samples for the docs bundles. It sits outside src/, so it is not embedded in the binary
+/private
+
 # GOLANG
 # If you prefer the allow list template instead of the deny list, see community template:
 # https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore

@@ -34,7 +34,7 @@ Read the finished page against this list:
 - Every version number says what it versions.
 - A link stands as its own sentence: "See [Page](link)."
 - Counts and provenance notes appear where the theme fragment puts them, and nowhere else.
-- The person matches the theme and the page type.
+- The person matches the theme fragment and the page type.
 - Every command was run, and its output is real.
 - Spelling, characters and markdown follow the core and markdown fragments.
 

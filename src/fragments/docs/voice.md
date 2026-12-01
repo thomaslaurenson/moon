@@ -1,6 +1,6 @@
 # Documentation voice
 
-How documentation reads, whatever kind it is. READMEs, docs site pages and research articles have their own fragments for shape and person. This one holds what the three have in common, from the order of ideas and the size of a sentence to how to address the reader.
+How documentation reads, whatever kind it is. READMEs, docs site pages and research articles each have a theme fragment, which sets their shape and person. This one holds what the three have in common, from the order of ideas and the size of a sentence to how to address the reader.
 
 The voice is plain and direct. It sounds like one person explaining something to another. The writer has done the work, wants the reader to succeed, and has nothing to prove.
 

@@ -45,7 +45,7 @@ format: ## Format all Go source and group imports
 
 .PHONY: check_format
 check_format: ## Fail if any file needs formatting
-	@out="$$($(GOIMPORTS) -l .)"; test -z "$$out" || { printf 'not formatted:\n%s\n' "$$out"; exit 1; }
+	@out="$$($(GOIMPORTS) -l .)"; test -z "$$out" || { printf 'Unformatted Go files:\n%s\n' "$$out" >&2; exit 1; }
 
 .PHONY: check_mod
 check_mod: ## Fail if go.mod/go.sum are not tidy

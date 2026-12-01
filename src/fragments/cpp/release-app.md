@@ -163,7 +163,7 @@ jobs:
           gh release create dev --prerelease \
             --target "${GITHUB_SHA}" \
             --title "Dev (Pre-release)" \
-            --notes "Built from commit ${GITHUB_SHA}" \
+            --notes "Built from commit [${GITHUB_SHA}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA})" \
             dist/myproj-linux-x86_64 \
             dist/myproj-linux-aarch64 \
             dist/myproj-windows-x86_64.exe
@@ -193,5 +193,7 @@ jobs:
           docker tag myproj "$IMAGE:dev"
           docker push "$IMAGE:dev"
 ```
+
+The notes link to the commit, so a reader of the release page can open what the binaries were built from in one click. `GITHUB_SERVER_URL` and `GITHUB_REPOSITORY` are set on every runner, so the link works in a job that never checks out.
 
 As with `release.yml`, a project publishing an image adds `packages: write` to this workflow's `permissions` and to the `prerelease` job in `main.yml`.

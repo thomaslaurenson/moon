@@ -104,7 +104,7 @@ type ExitCodeError struct{ Code int }
 func (e *ExitCodeError) Error() string { return "" }
 ```
 
-Every CLI with subcommands has the type, because the root returns one for a bare invocation (see the scaffolding fragment). A single-command tool whose every failure is exit 1 can omit both the type and the `errors.As` branch, and gains them when it first needs them.
+A CLI has the type only when one of its commands returns one. The usual first case is a root whose bare invocation means nothing, which prints usage and returns `&ExitCodeError{Code: 1}` (see the scaffolding fragment). A root that runs its own command when called bare has no such case. A CLI where no command returns one, such as a single-command tool whose every failure is exit 1, omits both the type and the `errors.As` branch, and gains them when it first needs them.
 
 ## Closing and deferred errors
 

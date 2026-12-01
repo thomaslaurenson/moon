@@ -49,10 +49,12 @@ A type a consumer never names stays in `src/`, in a private header beside the im
 
 ## What the README says
 
-A library's README is the first thing a consumer reads and the only documentation many will. It carries, in this order:
+A library's README is the first thing a consumer reads. For a private library it is the only documentation, and it carries, in this order:
 
 - What the library is and is not for, in a paragraph.
 - A modules table: one row per module, its namespace, and what it covers.
 - How to consume it: the `add_subdirectory` and `target_link_libraries(... PRIVATE myproj::myproj)` lines, and the include prefix.
 - The CMake options table: every `option()` and cache variable the root declares, with its default and effect. Keep it in step with the root `CMakeLists.txt`. An option the README does not list is one a consumer cannot find, and one it lists under an old name is worse.
 - How to run the tests, including how the integration inputs are obtained where the project has that layer; see the integration testing fragment.
+
+A public library also has a docs site or an API reference site, whichever suits it. Its README keeps the first paragraph and the consume lines, and links to the site for the modules, the CMake options and the tests. Each of those then lives in one place, so the README cannot fall out of step with the site.

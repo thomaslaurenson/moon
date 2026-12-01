@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0 - 2026-12-02
+
+### Added
+
+- Add docs bundles for writing READMEs, docs site pages and research pages
+
+### Changed
+
+- Point a public C++ library's README at its docs site
+- List the unformatted files when the Go format check fails
+- Link the prerelease notes to the commit they were built from
+
+### Fixed
+
+- Require the Go exit code error type only where a command returns one
+
 ## 0.7.5 - 2026-11-20
 
 ### Changed

@@ -1,12 +1,47 @@
 # README
 
-How a repository's README reads and what it holds. A README is the front door. The reader has just found the repository and decides in a few seconds whether it is for them. If it is, they want to run it. A contributor comes back later for the build.
+How a repository's README reads and what it holds. A README is the front door. The reader has just found the repository and decides in a few seconds whether it is for them. If it is, they want to install it and run it. A contributor comes back later for the build.
+
+A README is short, and it states things. It shows what the project does and how to start, and leaves the explaining to a docs site or to the tool's own help. A docs page gives every rule its reason and walks through every output. A README does neither.
+
+## Length
+
+A README grows with what a reader needs to choose the project, install it and use it, not with what has been built. It has a ceiling of about 1,000 words where the project has a docs site, and about 2,000 where the README is the only documentation. These are ceilings, not targets. A small tool's README can be 400 words.
+
+Run this from the repository root to count the README. It counts the words outside code blocks and badge lines, because the prose and the tables are what a reader has to read. Pass 1000 for a project with a docs site and 2000 for one without:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+die() { printf '[!] %s\n' "$*" >&2; exit 1; }
+
+limit=${1:?usage: readme-length.sh <limit>}
+
+# Words outside code blocks, not counting badge lines
+# shellcheck disable=SC2016
+words=$(sed -e '/^```/,/^```/d' -e '/^!\[/d' -e '/^\[!\[/d' README.md |
+  awk '{ n += NF } END { print n + 0 }')
+
+(( words <= limit )) || die "README.md is ${words} words, over ${limit}"
+printf '[*] README.md is %s words, within %s\n' "${words}" "${limit}"
+```
+
+An agent runs it whenever it writes or changes a README. Past the ceiling, something in the README belongs somewhere else:
+
+- Every command, flag, default and exit code: the tool's `--help`.
+- A reference table longer than a screen, a specification, or a list of design rules: the docs site. A project without one leaves them out of the README.
+- Contributor rules, conventions and the release procedure: CONTRIBUTING.
+- Status history and what changed: the changelog.
+- Work still to do: issues.
+- Notes for AI agents: the agent instructions file.
+- Counts, measurements and how a result was verified: a research page or the test suite.
 
 ## The tagline
 
 The first line of prose, under the heading and the badges, is the repository's description from its GitHub metadata, word for word. GitHub shows that sentence on the repository page, in search results and in a portfolio of projects, so the project introduces itself the same way everywhere. When one changes, change the other with it.
 
-A tagline is one sentence of about 110 to 160 characters, so taglines across a set of repositories sit at a similar length. It is plain text with no markdown and no full stop, because GitHub renders the description as a label. It says what the project is, what it does, and what sets it apart: "A backup tool for PostgreSQL that copies only the pages changed since the last run, so a nightly backup of a large database finishes in minutes". A short phrase of personality may open it, as long as the rest of the sentence says plainly what the project does. A tagline describes what the code does today, and leaves out what is planned.
+A tagline is one sentence of about 110 to 160 characters, so taglines across a set of repositories sit at a similar length. It is plain text with no markdown and no full stop, because GitHub renders the description as a label. It says what the project is, what it does, and what sets it apart: "A backup tool for PostgreSQL that copies only the pages changed since the last run, so a nightly backup of a large database finishes in minutes". A short phrase of personality may open it, as long as the rest of the sentence says plainly what the project does. Like the rest of the README, it describes the project as it is designed to work.
 
 ### Checking it matches
 
@@ -34,27 +69,23 @@ fi
 printf '[*] Tagline matches GitHub: %s characters\n' "${#description}"
 ```
 
-In short, the check fails when the two differ, when the description is outside 110 to 160 characters, or when it ends with a full stop. It reads from GitHub and changes nothing, so it runs anywhere `gh` is logged in. In GitHub Actions, `gh` takes its token from `GH_TOKEN`, so set `GH_TOKEN: ${{ github.token }}` on the step.
+The check reads from GitHub and changes nothing, and an agent runs it whenever it changes a README. In GitHub Actions, set `GH_TOKEN: ${{ github.token }}` on the step so `gh` can log in.
 
-### Updating it
-
-Edit the tagline in the README first, so the change is reviewed in a commit like any other change. Then copy it to GitHub:
-
-```bash
-tagline=$(awk '/^[[:space:]]*$/ || /^#/ || /^!\[/ || /^\[!\[/ { next }
-  { print; exit }' README.md)
-gh repo edit --description "${tagline}"
-```
-
-`gh repo edit` needs admin rights on the repository, and GitHub shows the new description publicly straight away. An agent runs the check whenever it changes a README, and asks before it runs the update. If the description changed on GitHub first, the README's tagline line is replaced with the output of `gh repo view --json description --jq .description` instead.
+To change the tagline, edit it in the README first, so the change is reviewed in a commit. Then copy it to GitHub with `gh repo edit --description "<tagline>"`. That needs admin rights and is public straight away, so an agent asks before it runs it. If the description changed on GitHub first, copy it into the README instead.
 
 ## Overview
 
-The Overview section says what the tagline had no room for. Every README has one, even if it is a single paragraph.
+The Overview says what the tagline had no room for, in two short paragraphs of about 120 words between them. Every README has one.
 
-It opens with the problem the project solves. Where an obvious tool exists and falls short, it says why, because that is the reader's first question: "Why not just use `rsync`?" It defines the one or two terms an outsider will not know, in plain words, at their first use. It says what the project is designed for, such as automation or embedding in another program, in one bold sentence. That sentence is the one bold lead-in the README gets.
+The first paragraph says what problem the project solves, and how. Where an obvious tool exists and falls short, one sentence says why, because that is the reader's first question: "Why not just use `rsync`?"
 
-The Overview then gives the scope and status, once. It says what the project was tested on, what it is not for, and what is unfinished. "Tested on Ubuntu 24.04 and macOS 15. Windows is not supported." A reader who learns the limits here does not learn them from a failed install.
+The second paragraph gives the status and the scope, once. It says whether there is a release yet, what the project was tested on, and what it is not for: "No release yet. Tested on Ubuntu 24.04 and macOS 15. Windows is not supported."
+
+The reader already works in the project's field, so the Overview does not define the field's terms. Someone looking for a PostgreSQL backup tool knows what a page is. A word the project coined is defined in a few words where it first appears, which is usually in Usage.
+
+## The finished project
+
+A README describes the project as it is designed to work, including the parts not built yet, so it does not need rewriting as each one lands. The status sentence in the Overview is the one place that says the project is unfinished. It does not list which parts work today. That list goes stale with every commit, and the plan and the issues already hold it.
 
 ## The sections after it
 
@@ -63,10 +94,10 @@ The sections after the Overview come in this order, and a section appears when t
 | Section | Holds |
 |---|---|
 | Installation | Requirements, then each way to install: release binaries, installer scripts, package managers, building from source |
-| Quick start | The shortest path to a working result, on a README whose full usage lives on a docs site |
-| Usage | Commands or code with their real output, on a README that is the project's only documentation |
+| Quick start | The shortest path to a working result, on a README that links to a docs site |
+| Usage | The tasks most readers come for, on a README with no docs site |
 | Using the library | For a project that is both a command-line tool and a library: how to add the library to a build, and a short example |
-| Configuration | Each setting, its default, and why to change it |
+| Configuration | One example config file, and where it lives |
 | Documentation | The link to the docs site or API reference |
 | Development | `make help`, `make ci`, and what a contributor needs to run the tests |
 | Credits | What the project borrows or forks, and what it adds |
@@ -76,17 +107,34 @@ A README has either Quick start or Usage, not both. A project that is both a com
 
 With a docs site, the README is a landing page: Overview, Installation, Quick start, Using the library where there is one, Documentation, then Development, Credits and Disclaimer. Quick start and Using the library show the shortest working example, then link to their page on the site. A public library always has a docs site or an API reference site, so its README is a landing page too.
 
+A simple command-line tool has no docs site. Its README is the only prose documentation, and its `--help` is the reference. The README does not list the commands, flags, defaults or exit codes, because the help prints them already and two copies drift apart. An exit code the project defines for itself, beyond success and failure, gets one sentence.
+
 Badges sit between the heading and the tagline. The badge conventions and the language's badge row set which badges, in what order, and which are updated by hand.
 
-## Showing it work
+## Usage
 
-Show the command, then its real output, then what to look for in the output. One example covers one task. The sentence before it says when to use it: "Use this to restore one table without touching the rest of the database."
+Usage holds the few tasks that most readers come for, and each one is short:
+
+1. One sentence that says when to use it: "Use this to restore one table without touching the rest of the database."
+2. The command.
+3. Its real output, where the output is the point.
+4. At most one sentence after it, for what the output does not make obvious.
+
+Smaller tasks share one code block, with a comment line above each command. The example passage at the end of this fragment shows both.
+
+A README does not walk through output line by line, explain how the tool works inside, or state its design rules. A docs site does that, and a simple tool leaves it to the help and the code.
 
 Where there is more than one way to do something, say which to choose before the reader has to ask. A short list does it, pairing every option with the situation it suits: "For a one-off copy, run `export`. For a nightly job, run `sync`."
 
 A claim needs its example. A README that says a tool composes with other commands shows the pipe that does it. A claim without its example reads as marketing.
 
-When something commonly goes wrong, give the exact error text or exit code, its cause and its fix. More than three belong in a table, and the full list belongs on the docs site.
+Output that a script parses, such as JSON, is shown by one example run. The example stands in for a table of its fields.
+
+When one thing commonly goes wrong, give its exact error text, its cause and its fix. A list of errors belongs on a docs site.
+
+## Configuration
+
+Configuration shows one example file, and says where the file lives and how to create it. The example uses realistic values, so a reader can copy it and change the names. It covers the keys most readers set, and a key whose purpose the example does not make clear gets a sentence after it. The rest are left to `--help` or a docs site.
 
 ## Disclaimer
 
@@ -110,70 +158,70 @@ A client for an online service needs only the first. A tool for a game's data fi
 <project> contains none of <product>'s code, assets or data, and distributes none. It works on files you supply, for <purpose>.
 ```
 
-The names inside the Disclaimer follow the project's glossary, like every other section. A Disclaimer names the company and its products. It does not name the company's internal tools or formats unless the reader needs them to know what the project works with.
+The names inside the Disclaimer are the ones the rest of the README uses. A Disclaimer names the company and its products. It does not name the company's internal tools or formats unless the reader needs them to know what the project works with.
 
-## Person and tone
+## Sentences and tone
 
-The reader is "you" wherever they act, and the project is the subject of its own behaviour: "The tool skips a file it has already copied." A README speaks for the project, not its author, so it leaves out "I". Humour appears at most once, in the tagline or the first line of the Overview, and is about something other than whether the project works.
+A sentence carries one fact or one step. Most need two commas or fewer. A semicolon, or a colon in the middle of a sentence, usually joins two sentences that read better apart, so end the first with a full stop. Keep the colon for introducing a list, an example or a block of code.
 
-## Length
-
-A README grows with what a reader needs, not with what has been built. Most good READMEs are 300 to 1,000 words. Past about 2,000, something in it belongs somewhere else:
-
-- A reference table longer than a screen, a specification, or a list of design constraints: the docs site.
-- Contributor rules, conventions and the release procedure: CONTRIBUTING.
-- Status history and what changed: the changelog.
-- Work still to do: issues.
-- Notes for AI agents: the agent instructions file.
-- Counts, measurements and how a result was verified: a research page or the test suite.
+The reader is "you" wherever they act, and the project is the subject of its own behaviour: "The tool skips a file it has already copied." A README speaks for the project, not its author, so it leaves out "I". The tone is plain and direct, with no exclamations. Humour appears at most once, in the tagline, and is about something other than whether the project works.
 
 ## Rewriting a README
 
-Before rewriting, list where the README falls short. The usual faults are:
+Before rewriting, list where the README breaks the rules above. Then fix that list and keep the rest. The faults that come up most are:
 
-- The tagline differs from the GitHub description, or claims more than the code does.
-- The Overview is missing, or does not say what the project is for or what it was tested on.
-- A command has no output, or the output has no word on what to look for.
-- A claim has no example to prove it.
-- A step does not run as written.
-- Install steps appear twice, or a section copied from a sibling repository still names the sibling.
-- A TODO section, or a number edited by hand that has gone stale.
-- Reference material that belongs on the docs site.
+- A length over the ceiling.
+- An Overview past two short paragraphs.
+- Commands, flags or exit codes that `--help` already lists.
+- Examples that walk through their output.
+- Install steps that appear twice, or a section copied from a sibling repository that still names it.
+- A number edited by hand that has gone stale.
 
-Keep what the old README did well. A rewrite that fixes the typos but drops the example proving the tool's main claim has made the README worse. Run every command in the finished README, and check every link.
+Keep what the old README did well. A rewrite that cuts the length but drops the example proving the tool's main claim has made the README worse. Every fact in the old README is kept, moved to where it belongs (say where), or dropped (say why). Run every command for a part that is built, and check every link.
 
 ## An example passage
 
-The top of a README for a backup tool, from the tagline to the first Quick start step:
+The top of a README for a backup tool with no docs site, from the tagline to the end of Usage, leaving out Installation:
 
 ````markdown
 A backup tool for PostgreSQL that copies only the pages changed since the last run, so a nightly backup of a large database finishes in minutes
 
 ## Overview
 
-A full backup of a 200 GB database copies 200 GB every night, even when only a few tables changed. `pg_dump` works this way, because it exports every row on every run. pgslice reads the list of pages PostgreSQL has marked as changed, and copies only those. A page is the fixed 8 KB block that PostgreSQL stores rows in.
+`pg_dump` exports every row on every run, so a nightly backup of a 200 GB database copies 200 GB, however little changed. pgslice copies only the pages PostgreSQL has marked as changed since the last backup. It runs without prompts and exits non-zero when a backup fails, so a cron job can act on the result.
 
-**pgslice is designed for unattended nightly backups.** It runs without prompts, logs to stderr, and it exits non-zero when a backup fails, so a cron job can act on the result.
+pgslice is in development, and has no release yet. It is tested on PostgreSQL 15 and 16, on Ubuntu 24.04 and macOS 15. It does not back up a replica.
 
-pgslice is tested on PostgreSQL 15 and 16, on Ubuntu 24.04 and macOS 15. It does not back up a replica, and point-in-time recovery is not supported yet.
-
-## Quick start
+## Usage
 
 Start with a full backup, because every incremental backup builds on one:
 
-```bash
+```console
 $ pgslice full --target /mnt/backups
 [*] Full backup: 25,600,000 pages, 195.3 GB, 41m 12s
 ```
 
 Then run an incremental backup every night:
 
-```bash
+```console
 $ pgslice incremental --target /mnt/backups
 [*] Incremental backup: 1,204 pages changed, 9.4 MB, 38s
 ```
 
-The page count is the number to watch. A sudden jump means a large write since the last run, such as a bulk import.
-````
+A sudden jump in the page count means a large write since the last run, such as a bulk import.
 
-The Overview answers "why not `pg_dump`?" before the reader asks, defines "page" at its first use, and states the scope once. The Quick start gives every step its reason, shows the output, and says what to look for in it.
+The other everyday tasks are one command each:
+
+```sh
+# Check that the last backup can be restored, without restoring it
+pgslice verify --target /mnt/backups
+
+# Restore one table into a scratch database
+pgslice restore --target /mnt/backups --table orders --into scratch
+
+# List the backups and their sizes
+pgslice ls --target /mnt/backups
+```
+
+Run `pgslice --help` for every command and flag.
+````

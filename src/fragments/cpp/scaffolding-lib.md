@@ -49,7 +49,7 @@ A type a consumer never names stays in `src/`, in a private header beside the im
 
 ## What the README says
 
-A library's README is the first thing a consumer reads. For a private library it is the only documentation, and it carries, in this order:
+A library's README has the shape the README fragment gives it. For a private library it is the only documentation, so it also carries, in this order:
 
 - What the library is and is not for, in a paragraph.
 - A modules table: one row per module, its namespace, and what it covers.

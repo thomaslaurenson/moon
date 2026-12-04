@@ -1,6 +1,6 @@
 # Documentation voice
 
-How documentation reads, whatever kind it is. READMEs, docs site pages and research articles each have a theme fragment, which sets their shape and person. This one holds what the three have in common, from the order of ideas and the size of a sentence to how to address the reader.
+How a docs site reads. Its user pages and its research articles each have a theme fragment, which sets their shape and person. This one holds what the two have in common, from the order of ideas and the size of a sentence to how to address the reader. A README is not a docs page. It has its own fragment, which keeps it short and leaves the explaining to the docs.
 
 The voice is plain and direct. It sounds like one person explaining something to another. The writer has done the work, wants the reader to succeed, and has nothing to prove.
 
@@ -44,7 +44,7 @@ Address the reader as "you" wherever they act: "You can restore one table withou
 
 Show the command, then its real output, then what to look for in it. Introduce the explanation with a full sentence that ends in a colon, such as "The output has three columns:", then walk through them in a numbered list. A reader can run a command without help. Reading what it printed is where they need it.
 
-After a long block of code or configuration, or a large table, add a short summary of what it does: "In short, this configuration keeps seven daily backups and deletes anything older."
+After a long block of code or configuration, or a large table, add a short summary of what it does: "In short, this configuration keeps seven daily backups and deletes anything older." Leave it out where the block already says as much.
 
 ## Give an example
 
@@ -61,6 +61,10 @@ Define the claim words too. If the docs call something complete, compatible or t
 ## Answer the next question
 
 Where there is more than one way to do something, the reader's next question is which to choose. Answer it where it arises, with a short list that pairs every option with the situation it suits. A question also works as a heading or a lead-in, as long as it is the one the reader would ask: "Why does it reject my file?"
+
+## Explain what the reader needs, and stop there
+
+The habits above are for where the reader needs them, not for every paragraph. A page that gives every rule a reason, an example, a walk-through of output and a hand-off can double in length without becoming clearer. An example that repeats the rule it follows is one the reader did not need. So is a walk-through of output they can already read. Readers scan, and a longer page is scanned less closely.
 
 ## Signposts
 

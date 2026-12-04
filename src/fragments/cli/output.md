@@ -39,3 +39,13 @@ locked.dat   840  2026-01-04
 ```
 
 The listing at the end is the answer somebody asked for and takes no marker. Everything above it is the program talking about its work, and every line of that says which kind of talking it is.
+
+## Colour
+
+Colour belongs to interactive mode, where a person reads the output at a terminal as the program runs. A menu can show what its filter matched in bold and dim the detail beside each entry. A message can colour its marker.
+
+Write colour only to a stream that is a terminal. A redirected stream and a log file stay plain, because whatever reads them would have the escape codes to strip. The answer on stdout stays plain even at a terminal, since it is the output people copy and pipe.
+
+Colour is decoration. The marker and the words carry the meaning, so a line reads the same with its colour taken away.
+
+`NO_COLOR` turns colour off. When it is set to anything but the empty string, as no-color.org defines it, the program writes plain text. It changes how output looks and nothing else, so a program that reads no other environment variable still reads this one, once, at the wiring boundary.

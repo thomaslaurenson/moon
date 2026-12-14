@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.0 - 2026-12-15
+
+### Added
+
+- Add a colour rule for command line output, in interactive mode only
+- Add help text rules for Go commands
+
+### Changed
+
+- Rewrite the README rules around a length ceiling, leaving commands and flags to the help
+- Limit the docs voice to docs sites, and stop it over-explaining
+
+### Removed
+
+- Remove the docs-readme bundle, now that every full-project bundle carries the README rules
+
 ## 0.8.0 - 2026-12-02
 
 ### Added

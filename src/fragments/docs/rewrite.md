@@ -6,7 +6,7 @@ How existing docs get rewritten in this voice without losing what they say. A ne
 
 Before rewriting a page, list where it falls short of the voice, and which of the faults in its theme fragment it has. The rewrite then fixes that list and keeps everything else. A rewrite made without the list changes everything, including what was good, and the reader of the diff cannot tell a fix from a whim.
 
-Add what the reader is missing, and stop there. The voice asks for a reason, an example, a walk-through of output and a hand-off, and a rewrite that supplies all four everywhere can double a page. When a page grows by more than about half, read the additions again. An example that repeats the rule it follows, or a walk-through of output the reader can already read, makes the page longer without making it clearer. Readers scan, and a longer page is scanned less closely.
+Add what the reader is missing, and stop there (see the voice fragment). When a page grows by more than about half, read the additions again.
 
 ## Terms, then structure, then sentences
 

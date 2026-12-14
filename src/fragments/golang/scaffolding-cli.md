@@ -130,6 +130,28 @@ This has to be `init()` rather than an initialiser on `Version` itself. The link
 
 Where a value can come from more than one place, the order is flag, then environment, then config file, then the built-in default. Resolve it in `cmd/`, where the environment is already read (see the style fragment), and pass the settled value down. A package under `internal/` should never be able to tell which layer an argument came from.
 
+## Help
+
+`--help` is the tool's reference. The README shows the common tasks and leaves the full list of commands and flags to the help (see the README fragment), so the help has to answer what a reference table would:
+
+- A command has a `Short` in the same form as the ones cobra generates for `help` and `completion`, a capitalised fragment with no full stop. It is the line the parent's help lists the command by.
+- A command with more than one common form has an `Example`, with one real invocation per line under a `#` comment that says what it does. Cobra prints the field as it is, so indent it by two spaces to line up with the rest of the help.
+- A default that cobra cannot print, because it depends on the config or the terminal, goes in the flag's help text: "server to connect to, defaulting to the only one configured".
+
+```go
+cmd := &cobra.Command{
+    Use:   "show [target]",
+    Short: "Print a target's settings",
+    Example: `  # Print one target
+  <binary> show web
+
+  # Print every target as JSON
+  <binary> show --all --json`,
+    Args: cobra.MaximumNArgs(1),
+    RunE: a.runShow,
+}
+```
+
 ## Shell completion
 
 Cobra adds a `completion` subcommand to every root, generating scripts for bash, zsh, fish and powershell. Keep it. It costs nothing and it is the only way a user can obtain the script.

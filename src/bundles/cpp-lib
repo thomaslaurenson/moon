@@ -19,6 +19,7 @@ github/actions
 cpp/workflows
 cpp/workflows-lib
 cpp/release-lib
+github/readme
 github/badges
 cpp/badges
 github/dependabot

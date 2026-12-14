@@ -11,6 +11,7 @@ python/docs
 github/actions
 python/workflows
 python/release-lib
+github/readme
 github/badges
 python/badges
 github/dependabot

@@ -10,6 +10,7 @@ github/actions
 golang/workflows
 tools/gpipe
 golang/release-cli
+github/readme
 github/badges
 golang/badges
 github/dependabot

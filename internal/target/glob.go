@@ -13,7 +13,6 @@ var globByPrefix = map[string]string{
 var globByName = map[string]string{
 	"markdown":      "**/*.md",
 	"docker":        "**/{Dockerfile,docker-compose.yml,docker-compose.yaml}",
-	"docs-readme":   "**/README.md",
 	"docs-site":     "**/*.md",
 	"docs-research": "**/*.md",
 }

@@ -17,8 +17,19 @@ func (a *App) newInitCmd() *cobra.Command {
 	var dir string
 	var force, dryRun bool
 	c := &cobra.Command{
-		Use:               fmt.Sprintf("init <%s> [bundle...]", strings.Join(target.Names(), "|")),
-		Short:             "Populate a repo for a tool (claude, agents, copilot)",
+		Use:   fmt.Sprintf("init <%s> [bundle...]", strings.Join(target.Names(), "|")),
+		Short: "Populate a repo for a tool (claude, agents, copilot)",
+		Example: `  # Write CLAUDE.md with the bundles for the languages found in the repository
+  moon init claude
+
+  # Write CLAUDE.md from one bundle
+  moon init claude go-cli
+
+  # List the files it would write, without writing them
+  moon init claude go-cli --dry-run
+
+  # Write one Copilot file for each bundle, replacing any already there
+  moon init copilot go-cli python-lib --force`,
 		Args:              cobra.MinimumNArgs(1),
 		ValidArgsFunction: a.completeInit,
 		RunE: func(cmd *cobra.Command, args []string) error {
